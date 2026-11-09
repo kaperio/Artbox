@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  color-scheme: light;
+  font-family: 'DM Sans', sans-serif;
+  color: #25291f;
+  background: #f6f2e9;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background-image: radial-gradient(#d9d2c2 0.65px, transparent 0.65px);
+  background-size: 15px 15px;
+}
+
+.page-shell {
+  width: min(100% - 48px, 1120px);
+  min-height: 100vh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.topline, .footer { display: flex; align-items: center; justify-content: space-between; }
+.topline { padding: 28px 0; }
+.wordmark { display: inline-flex; align-items: center; gap: 9px; color: inherit; text-decoration: none; font-weight: 700; letter-spacing: -0.04em; }
+.wordmark-icon { display: grid; width: 30px; height: 30px; place-items: center; border-radius: 50%; color: #fff; background: #557653; font-size: 20px; }
+.topline-note, .footer { color: #77786f; font-size: 12px; }
+
+.joke-card {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 620px);
+  margin: auto;
+  padding: clamp(36px, 7vw, 72px) clamp(24px, 8vw, 76px) 42px;
+  overflow: hidden;
+  text-align: center;
+  background: #fffdf8;
+  border: 1px solid #e8e2d5;
+  border-radius: 12px;
+  box-shadow: 0 24px 70px #443a2412, 0 3px 8px #443a2408;
+}
+
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; color: #77786f; font-size: 10px; font-weight: 700; letter-spacing: .15em; }
+.eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: #e7a64e; box-shadow: 0 0 0 3px #e7a64e25; }
+h1 { margin: 22px 0 10px; font: 600 clamp(42px, 8vw, 64px)/1.05 'Space Grotesk', sans-serif; letter-spacing: -.075em; }
+h1 span { color: #557653; }
+.intro { max-width: 360px; margin: 0 auto; color: #77786f; font-size: 14px; line-height: 1.7; }
+.joke-panel { min-height: 160px; margin: 36px 0 22px; padding: 25px 20px; display: flex; flex-direction: column; justify-content: center; border: 1px dashed #ded8cb; border-radius: 8px; background: #faf8f2; }
+.joke-setup { margin: 0; font: 500 20px/1.5 'Space Grotesk', sans-serif; letter-spacing: -.025em; }
+.joke-punchline { margin: 14px 0 0; color: #557653; font-size: 15px; font-weight: 700; line-height: 1.6; animation: appear .35s ease both; }
+.joke-placeholder { margin: 0; color: #89897f; font-size: 14px; line-height: 1.6; }
+.joke-placeholder.is-loading { animation: pulse 1s ease-in-out infinite alternate; }
+.joke-placeholder.is-error { color: #a04a37; }
+.joke-button { min-height: 52px; width: 100%; padding: 0 18px 0 24px; display: flex; align-items: center; justify-content: space-between; border: 0; border-radius: 6px; color: #fffdf8; background: #557653; cursor: pointer; font: 600 14px 'DM Sans', sans-serif; transition: background .2s, transform .2s; }
+.joke-button:hover:not(:disabled) { background: #446444; transform: translateY(-2px); }
+.joke-button:focus-visible { outline: 3px solid #e7a64e; outline-offset: 3px; }
+.joke-button:disabled { cursor: wait; opacity: .75; }
+.button-icon { display: grid; width: 29px; height: 29px; place-items: center; border-radius: 50%; color: #557653; background: #fffdf8; font-size: 17px; }
+.attribution { margin: 17px 0 0; color: #949187; font-size: 11px; }
+.attribution a { color: #557653; text-underline-offset: 2px; }
+.card-decoration { position: absolute; z-index: -1; color: #e8c98d; opacity: .7; }
+.decoration-one { top: 52px; right: 52px; font-size: 27px; transform: rotate(12deg); }
+.decoration-two { bottom: 116px; left: 44px; color: #9eb398; font-size: 20px; }
+.footer { padding: 24px 0; }
+.footer span:last-child { color: #557653; font-size: 18px; }
+
+@keyframes pulse { to { opacity: .45; } }
+@keyframes appear { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 540px) {
+  .page-shell { width: min(100% - 32px, 1120px); }
+  .topline-note { font-size: 10px; }
+  .joke-card { padding: 42px 22px 30px; }
+  .joke-panel { min-height: 175px; margin-top: 30px; }
+  .decoration-one { top: 24px; right: 24px; }
+  .decoration-two { left: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

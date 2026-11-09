@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f2e9" />
+    <meta name="description" content="A tiny joke generator for a quick laugh." />
+    <title>One More Joke</title>
+    <link rel="preconnect" href="https://official-joke-api.appspot.com" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topline">
+        <a class="wordmark" href="./" aria-label="One More Joke home">
+          <span class="wordmark-icon" aria-hidden="true">☺</span>
+          <span>one more joke</span>
+        </a>
+        <span class="topline-note">A little laugh goes a long way</span>
+      </header>
+
+      <section class="joke-card" aria-labelledby="page-title">
+        <div class="card-decoration decoration-one" aria-hidden="true">✳</div>
+        <div class="card-decoration decoration-two" aria-hidden="true">✦</div>
+        <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR DAILY DOSE OF SILLY</div>
+        <h1 id="page-title">Need a <span>laugh?</span></h1>
+        <p class="intro">Take a tiny break. The next one might be terrible—in the best way.</p>
+
+        <div class="joke-panel" aria-live="polite" aria-atomic="true">
+          <p class="joke-placeholder" id="joke-text">Your joke is warming up…</p>
+          <p class="joke-punchline" id="joke-punchline" hidden></p>
+        </div>
+
+        <button class="joke-button" id="joke-button" type="button">
+          <span class="button-label">Make me laugh</span>
+          <span class="button-icon" aria-hidden="true">↗</span>
+        </button>
+        <p class="attribution">Jokes served fresh by <a href="https://official-joke-api.appspot.com/" target="_blank" rel="noreferrer">Official Joke API</a></p>
+      </section>
+
+      <footer class="footer"><span>Made for the plot twist in your day.</span><span aria-hidden="true">✿</span></footer>
+    </main>
+  </body>
+</html>
